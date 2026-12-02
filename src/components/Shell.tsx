@@ -1,5 +1,5 @@
 import {
-  ChartNoAxesColumn, CheckSquare, FileText, Home, Inbox, KanbanSquare, LogOut, Menu, Phone, Plus,
+  ChartNoAxesColumn, CheckSquare, FileText, Home, Inbox, KanbanSquare, LogOut, Menu, MessagesSquare, Phone, Plus,
   Settings, Upload, Users,
 } from "lucide-react";
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
@@ -22,6 +22,7 @@ const NAV = [
   { to: "/pipeline", label: "Pipeline", icon: KanbanSquare },
   { to: "/contacts", label: "Contacts", icon: Users },
   { to: "/tasks", label: "Tasks", icon: CheckSquare },
+  { to: "/meetings", label: "Meetings", icon: MessagesSquare },
   { to: "/templates", label: "Templates", icon: FileText },
   { to: "/review", label: "Review queue", icon: Inbox },
   { to: "/dashboards", label: "Dashboards", icon: ChartNoAxesColumn, gap: true },

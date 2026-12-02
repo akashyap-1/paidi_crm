@@ -184,6 +184,21 @@ export interface Setting {
   value: unknown;
 }
 
+export interface Meeting {
+  id: string;
+  title: string;
+  occurred_at: string;
+  company_id: string | null;
+  attendees: string | null;
+  /** Where the transcript came from, e.g. "Wispr Flow" or "Google Meet (Gemini)". */
+  source: string | null;
+  summary: string | null;
+  transcript: string;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface Tables {
   allowed_users: Member;
   companies: Company;
@@ -197,5 +212,6 @@ export interface Tables {
   gmail_accounts: GmailAccount;
   gmail_threads: GmailThread;
   settings: Setting;
+  meetings: Meeting;
 }
 export type TableName = keyof Tables;

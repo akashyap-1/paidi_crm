@@ -10,6 +10,7 @@ import { Contacts } from "./pages/Contacts";
 import { Dashboards } from "./pages/Dashboards";
 import { Home } from "./pages/Home";
 import { Import } from "./pages/Import";
+import { Meetings } from "./pages/Meetings";
 import { Pipeline } from "./pages/Pipeline";
 import { Review } from "./pages/Review";
 import { Settings } from "./pages/Settings";
@@ -42,6 +43,7 @@ function Gate() {
         <Route path="company/:id" element={<CompanyDetail />} />
         <Route path="contacts" element={<Contacts />} />
         <Route path="tasks" element={<Tasks />} />
+        <Route path="meetings" element={<Meetings />} />
         <Route path="templates" element={<Templates />} />
         <Route path="review" element={<Review />} />
         <Route path="dashboards" element={<Dashboards />} />

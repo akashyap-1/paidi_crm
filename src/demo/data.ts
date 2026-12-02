@@ -22,7 +22,7 @@ export type DemoStore = { [K in keyof Tables]: Tables[K][] };
 export function buildDemoStore(): DemoStore {
   const store: DemoStore = {
     allowed_users: DEMO_MEMBERS, companies: [], contacts: [], research: [], templates: [],
-    interactions: [], call_intel: [], tasks: [], stage_changes: [], gmail_accounts: [],
+    interactions: [], call_intel: [], tasks: [], stage_changes: [], gmail_accounts: [], meetings: [],
     gmail_threads: [], settings: [
       { key: "followup_days", value: 3 }, { key: "max_touches", value: 3 },
       { key: "classify_auto_threshold", value: 0.8 }, { key: "classify_review_threshold", value: 0.4 },

@@ -33,7 +33,7 @@ function fail(error: { message: string } | null): void {
 const ORDER: Partial<Record<TableName, string>> = {
   companies: "created_at", contacts: "created_at", interactions: "occurred_at", tasks: "created_at",
   stage_changes: "created_at", templates: "created_at", research: "created_at",
-  gmail_threads: "last_message_at", allowed_users: "created_at",
+  gmail_threads: "last_message_at", allowed_users: "created_at", meetings: "occurred_at",
 };
 
 const live: Db = {

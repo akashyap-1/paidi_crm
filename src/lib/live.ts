@@ -8,7 +8,7 @@ import type { TableName } from "./types";
 /** Every table in the supabase_realtime publication (see migrations). */
 const LIVE_TABLES: TableName[] = [
   "tasks", "companies", "contacts", "research", "templates", "interactions",
-  "call_intel", "stage_changes", "settings", "allowed_users", "gmail_accounts", "gmail_threads",
+  "call_intel", "stage_changes", "settings", "allowed_users", "gmail_accounts", "gmail_threads", "meetings",
 ];
 
 /** Bulk changes (an import, an hourly job) arrive as bursts; refetch each table once per burst. */

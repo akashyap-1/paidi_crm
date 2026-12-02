@@ -15,6 +15,7 @@ import {
   ALL_STAGES, INDUSTRIES, INTERACTION_LABEL, SOURCE_LABEL, STAGE_LABEL, stageClass,
 } from "../lib/constants";
 import { taskAssignees, useCrm, useMoveStage, useTable, useWrite } from "../lib/data";
+import { useCompanyMeetings } from "./Meetings";
 import { dateTime, domainOf, shortDate, todayIso } from "../lib/format";
 import type {
   CallIntel, Company, CompanySource, Contact, Interaction, InteractionType, Research, Stage, StageChange, Task,
@@ -48,6 +49,7 @@ export function CompanyDetail() {
   const contactFilter = params.get("contact");
   const crm = useCrm();
   const intel = useTable("call_intel");
+  const meetings = useCompanyMeetings(id);
   const { isAdmin } = useAuth();
   const quick = useQuick();
   const toast = useToast();
@@ -277,6 +279,22 @@ export function CompanyDetail() {
                 </li>
               ))}
             </ul>
+          </Section>
+
+          <Section title="Meetings" onEdit={() => meetings.setAdding(true)} editLabel="Add">
+            {meetings.rows.length === 0 && <p className="text-[13.5px] text-mute">No meeting transcripts for this prospect.</p>}
+            <ul className="divide-y divide-line">
+              {meetings.rows.map((m) => (
+                <li key={m.id} className="py-2">
+                  <Link to={`/meetings?id=${m.id}`} className="flex min-w-0 items-baseline gap-2 hover:underline">
+                    <span className="min-w-0 flex-1 truncate font-semibold">{m.title}</span>
+                    <span className="shrink-0 text-[12.5px] text-mute">{shortDate(m.occurred_at)}</span>
+                  </Link>
+                  {m.summary && <p className="mt-0.5 line-clamp-2 text-[12.5px] text-mute">{m.summary}</p>}
+                </li>
+              ))}
+            </ul>
+            {meetings.sheet}
           </Section>
 
           <Section title="Open tasks" onEdit={() => setSheet({ kind: "task", row: null })} editLabel="Add">
