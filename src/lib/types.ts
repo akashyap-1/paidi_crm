@@ -118,6 +118,8 @@ export interface Task {
   title: string;
   description: string | null;
   assignee_id: string | null;
+  /** Everyone else on the task besides the lead (assignee_id). */
+  co_assignee_ids: string[];
   due_date: string | null;
   status: TaskStatus;
   priority: Priority;

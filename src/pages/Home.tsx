@@ -9,7 +9,7 @@ import {
   Avatar, cx, EmptyState, ErrorNote, FitDot, Loading, StageChip, TouchSlots, useToast,
 } from "../components/ui";
 import { buildFunnel, followUpOverdue, hasReply, touchCount } from "../lib/analytics";
-import { useCrm, useWrite } from "../lib/data";
+import { isAssignedTo, useCrm, useWrite } from "../lib/data";
 import { relativeDay, shortDate, todayIso } from "../lib/format";
 import type { Company, Task } from "../lib/types";
 
@@ -50,7 +50,7 @@ export function Home() {
   }, [crm.companies, crm.tasks, crm.interactions, crm.contacts, crm.company, crm.followupDays, me, today]);
 
   const myTasks = useMemo(() => crm.tasks
-    .filter((t) => t.assignee_id === me && t.status !== "done")
+    .filter((t) => isAssignedTo(t, me) && t.status !== "done")
     .sort((a, b) => (a.due_date ?? "9999").localeCompare(b.due_date ?? "9999") || a.created_at.localeCompare(b.created_at)),
   [crm.tasks, me]);
 

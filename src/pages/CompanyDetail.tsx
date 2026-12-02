@@ -8,13 +8,13 @@ import { useAuth } from "../auth/AuthProvider";
 import { TaskSheet } from "../components/forms";
 import { useQuick } from "../components/Shell";
 import {
-  Avatar, cx, EmptyState, ErrorNote, Field, FitDot, Loading, Sheet, TouchSlots, useAction, useToast,
+  Avatar, AvatarStack, cx, EmptyState, ErrorNote, Field, FitDot, Loading, Sheet, TouchSlots, useAction, useToast,
 } from "../components/ui";
 import { followUpOverdue, hasReply, touchCount } from "../lib/analytics";
 import {
   ALL_STAGES, INDUSTRIES, INTERACTION_LABEL, SOURCE_LABEL, STAGE_LABEL, stageClass,
 } from "../lib/constants";
-import { useCrm, useMoveStage, useTable, useWrite } from "../lib/data";
+import { taskAssignees, useCrm, useMoveStage, useTable, useWrite } from "../lib/data";
 import { dateTime, domainOf, shortDate, todayIso } from "../lib/format";
 import type {
   CallIntel, Company, CompanySource, Contact, Interaction, InteractionType, Research, Stage, StageChange, Task,
@@ -456,7 +456,7 @@ function TaskRow({ task, crm, onEdit }: { task: Task; crm: Crm; onEdit: () => vo
           </span>
         )}
       </button>
-      <Avatar member={task.assignee_id ? crm.member.get(task.assignee_id) : null} />
+      <AvatarStack members={taskAssignees(task).map((id) => crm.member.get(id))} />
     </li>
   );
 }

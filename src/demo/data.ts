@@ -106,7 +106,7 @@ export function buildDemoStore(): DemoStore {
   const due = (days: number) => ago(-days).slice(0, 10);
   TASKS.forEach((t, i) => {
     store.tasks.push({
-      id: `k-${i}`, title: t.title, description: t.description, assignee_id: member(t.assignee),
+      id: `k-${i}`, title: t.title, description: t.description, assignee_id: member(t.assignee), co_assignee_ids: [],
       due_date: due(t.dueInDays), status: t.status, priority: t.priority,
       company_id: t.company ? companyId.get(t.company) ?? null : null, contact_id: null,
       source: "manual", auto_key: null, completed_at: t.status === "done" ? ago(3) : null,
@@ -118,7 +118,7 @@ export function buildDemoStore(): DemoStore {
     store.tasks.push({
       id: `k-auto-${i}`, title: `Follow up with ${person} (call or email, not both)`,
       description: `Touch ${Number(touches) + 1} of 3 for ${co}. No reply in 3 days.`,
-      assignee_id: member(who as Who), due_date: due(0), status: "todo", priority: "medium",
+      assignee_id: member(who as Who), co_assignee_ids: [], due_date: due(0), status: "todo", priority: "medium",
       company_id: companyId.get(co as string) ?? null, contact_id: null, source: "auto",
       auto_key: `followup:${co}:${touches}`, completed_at: null, is_sample: true, created_by: null, created_at: ago(1),
     });

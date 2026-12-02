@@ -5,6 +5,16 @@ import { useMemo } from "react";
 import { db } from "./db";
 import type { Stage, TableName, Tables } from "./types";
 
+/** Everyone on a task: the lead first, then the co-assignees. */
+export function taskAssignees(t: Tables["tasks"]): string[] {
+  const ids = [t.assignee_id, ...(t.co_assignee_ids ?? [])].filter((id): id is string => !!id);
+  return [...new Set(ids)];
+}
+
+export function isAssignedTo(t: Tables["tasks"], memberId: string | null | undefined): boolean {
+  return !!memberId && taskAssignees(t).includes(memberId);
+}
+
 export function useTable<T extends TableName>(table: T) {
   const q = useQuery({ queryKey: [table], queryFn: () => db.list(table) });
   return { rows: (q.data ?? []) as Tables[T][], loading: q.isLoading, error: q.error as Error | null };

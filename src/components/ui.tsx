@@ -154,6 +154,22 @@ export function Avatar({ member, size = 22 }: { member?: Member | null; size?: n
   );
 }
 
+/** Overlapping avatars for everyone on a task; a dashed "?" when nobody is. */
+export function AvatarStack({ members, size = 22 }: { members: (Member | null | undefined)[]; size?: number }) {
+  const shown = members.filter((m): m is Member => !!m);
+  if (shown.length <= 1) return <Avatar member={shown[0] ?? null} size={size} />;
+  const names = shown.map((m) => m.display_name).join(", ");
+  return (
+    <span className="inline-flex shrink-0 items-center" title={names} aria-label={names}>
+      {shown.map((m, i) => (
+        <span key={m.id} className={cx("rounded-full ring-2 ring-[var(--color-card)]", i > 0 && "-ml-1.5")} aria-hidden="true">
+          <Avatar member={m} size={size} />
+        </span>
+      ))}
+    </span>
+  );
+}
+
 // --- States ------------------------------------------------------------------
 
 export function EmptyState({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {

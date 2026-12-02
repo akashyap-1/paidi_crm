@@ -294,7 +294,7 @@ export function TaskSheet({ open, onClose, task, companyId }: {
   const write = useWrite();
   const { busy, run } = useAction();
   const blank = {
-    title: "", description: "", assignee: member?.id ?? "", due: todayIso(),
+    title: "", description: "", assignee: member?.id ?? "", co: [] as string[], due: todayIso(),
     status: "todo" as TaskStatus, priority: "medium" as Priority, company: companyId ?? "",
   };
   const [f, setF] = useState(blank);
@@ -304,10 +304,13 @@ export function TaskSheet({ open, onClose, task, companyId }: {
     setError(null);
     setF(task ? {
       title: task.title, description: task.description ?? "", assignee: task.assignee_id ?? "",
-      due: task.due_date ?? "", status: task.status, priority: task.priority, company: task.company_id ?? "",
+      co: task.co_assignee_ids ?? [], due: task.due_date ?? "", status: task.status, priority: task.priority, company: task.company_id ?? "",
     } : { ...blank, assignee: member?.id ?? "", company: companyId ?? "" });
   }, [open, task, companyId]); // eslint-disable-line
-  const set = (k: keyof typeof blank) => (e: { target: { value: string } }) => setF((p) => ({ ...p, [k]: e.target.value }));
+  const set = (k: Exclude<keyof typeof blank, "co">) => (e: { target: { value: string } }) =>
+    setF((p) => ({ ...p, [k]: e.target.value, ...(k === "assignee" ? { co: p.co.filter((id) => id !== e.target.value) } : {}) }));
+  const toggleCo = (id: string) => setF((p) => ({ ...p, co: p.co.includes(id) ? p.co.filter((x) => x !== id) : [...p.co, id] }));
+  const others = team.filter((m) => m.id !== f.assignee);
   const sorted = useMemo(() => [...companies].sort((a, b) => a.name.localeCompare(b.name)), [companies]);
 
   const submit = (e: FormEvent) => {
@@ -315,6 +318,7 @@ export function TaskSheet({ open, onClose, task, companyId }: {
     if (!f.title.trim()) { setError("Give the task a title."); return; }
     const row = {
       title: f.title.trim(), description: f.description.trim() || null, assignee_id: f.assignee || null,
+      co_assignee_ids: f.assignee ? f.co.filter((id) => id !== f.assignee) : f.co,
       due_date: f.due || null, status: f.status, priority: f.priority, company_id: f.company || null,
     };
     run(async () => {
@@ -336,7 +340,7 @@ export function TaskSheet({ open, onClose, task, companyId }: {
         <Field label="Title" error={error}><input className="input" value={f.title} onChange={set("title")} aria-invalid={!!error} /></Field>
         <Field label="Details"><textarea className="input" rows={3} value={f.description} onChange={set("description")} /></Field>
         <div className="grid grid-cols-2 gap-3.5">
-          <Field label="Assignee">
+          <Field label="Lead">
             <select className="input" value={f.assignee} onChange={set("assignee")}>
               <option value="">Unassigned</option>
               {team.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}
@@ -354,6 +358,20 @@ export function TaskSheet({ open, onClose, task, companyId }: {
             </select>
           </Field>
         </div>
+        {others.length > 0 && (
+          <fieldset>
+            <legend className="mb-1 text-[13px] font-semibold">Also assigned</legend>
+            <div className="flex flex-wrap gap-x-4 gap-y-1">
+              {others.map((m) => (
+                <label key={m.id} className="flex min-h-10 cursor-pointer items-center gap-2 text-[14px]">
+                  <input type="checkbox" className="h-[17px] w-[17px] cursor-pointer accent-navy"
+                    checked={f.co.includes(m.id)} onChange={() => toggleCo(m.id)} />
+                  {m.display_name}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
         <Field label="Linked company">
           <select className="input" value={f.company} onChange={set("company")}>
             <option value="">None</option>

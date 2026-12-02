@@ -4,9 +4,9 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { TaskSheet } from "../components/forms";
 import { PageHeader } from "../components/Shell";
-import { Avatar, cx, EmptyState, ErrorNote, Loading, Tabs, useToast } from "../components/ui";
+import { AvatarStack, cx, EmptyState, ErrorNote, Loading, Tabs, useToast } from "../components/ui";
 import { TASK_STATUS_LABEL } from "../lib/constants";
-import { useCrm, useWrite } from "../lib/data";
+import { isAssignedTo, taskAssignees, useCrm, useWrite } from "../lib/data";
 import { shortDate, todayIso } from "../lib/format";
 import type { Task, TaskStatus } from "../lib/types";
 
@@ -40,8 +40,8 @@ export function Tasks() {
     const visible = crm.tasks.filter((t) => {
       if (scope === "open" && t.status === "done") return false;
       if (scope === "done" && t.status !== "done") return false;
-      if (assignee === "none") return !t.assignee_id;
-      return !assignee || t.assignee_id === assignee;
+      if (assignee === "none") return taskAssignees(t).length === 0;
+      return !assignee || isAssignedTo(t, assignee);
     });
     for (const t of visible) {
       const g: Group = t.status === "done" ? "Done"
@@ -185,7 +185,7 @@ export function Tasks() {
                           {t.due_date ? (t.due_date === today ? "Today" : shortDate(t.due_date)) : "No date"}
                           {overdue && <span className="sr-only"> (overdue)</span>}
                         </span>
-                        <Avatar member={t.assignee_id ? crm.member.get(t.assignee_id) : null} />
+                        <AvatarStack members={taskAssignees(t).map((id) => crm.member.get(id))} />
                         <label>
                           <span className="sr-only">Status for {t.title}</span>
                           <select
