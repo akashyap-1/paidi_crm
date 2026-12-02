@@ -128,6 +128,12 @@ export interface Task {
   source: "manual" | "auto";
   auto_key: string | null;
   completed_at: string | null;
+  /** Out of the working lists until this moment; then it comes back on its own. */
+  hidden_until: string | null;
+  hidden_by: string | null;
+  /** Archived tasks stay for the record but leave every working list. */
+  archived_at: string | null;
+  archived_by: string | null;
   is_sample: boolean;
   created_by: string | null;
   created_at: string;

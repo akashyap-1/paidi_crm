@@ -65,7 +65,7 @@ export function CompanyDetail() {
   const changes = useMemo(() => crm.stageChanges.filter((s) => s.company_id === id), [crm.stageChanges, id]);
   const touches = useMemo(() => crm.interactions.filter((i) => i.company_id === id), [crm.interactions, id]);
   const tasks = useMemo(() => crm.tasks
-    .filter((t) => t.company_id === id && t.status !== "done")
+    .filter((t) => t.company_id === id && t.status !== "done" && !t.archived_at)
     .sort((a, b) => (a.due_date ?? "9999").localeCompare(b.due_date ?? "9999")), [crm.tasks, id]);
   const intelById = useMemo(() => new Map(intel.rows.map((r) => [r.interaction_id, r])), [intel.rows]);
 

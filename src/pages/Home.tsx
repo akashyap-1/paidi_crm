@@ -9,7 +9,7 @@ import {
   Avatar, cx, EmptyState, ErrorNote, FitDot, Loading, StageChip, TouchSlots, useToast,
 } from "../components/ui";
 import { buildFunnel, followUpOverdue, hasReply, touchCount } from "../lib/analytics";
-import { isAssignedTo, useCrm, useWrite } from "../lib/data";
+import { isArchived, isAssignedTo, isHidden, useCrm, useWrite } from "../lib/data";
 import { relativeDay, shortDate, todayIso } from "../lib/format";
 import type { Company, Task } from "../lib/types";
 
@@ -34,7 +34,7 @@ export function Home() {
       if (c.owner_id === me && followUpOverdue(c, crm.interactions, crm.followupDays)) seen.set(c.id, c);
     }
     for (const t of crm.tasks) {
-      if (t.source !== "auto" || t.status === "done" || t.assignee_id !== me) continue;
+      if (t.source !== "auto" || t.status === "done" || t.assignee_id !== me || isArchived(t) || isHidden(t)) continue;
       if (!t.company_id || !t.due_date || t.due_date > today) continue;
       const c = crm.company.get(t.company_id);
       if (c) seen.set(c.id, c);
@@ -50,7 +50,7 @@ export function Home() {
   }, [crm.companies, crm.tasks, crm.interactions, crm.contacts, crm.company, crm.followupDays, me, today]);
 
   const myTasks = useMemo(() => crm.tasks
-    .filter((t) => isAssignedTo(t, me) && t.status !== "done")
+    .filter((t) => isAssignedTo(t, me) && t.status !== "done" && !isArchived(t) && !isHidden(t))
     .sort((a, b) => (a.due_date ?? "9999").localeCompare(b.due_date ?? "9999") || a.created_at.localeCompare(b.created_at)),
   [crm.tasks, me]);
 

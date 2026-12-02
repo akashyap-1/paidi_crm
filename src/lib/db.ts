@@ -111,7 +111,7 @@ async function demoDb(): Promise<Db> {
         const row: Record<string, unknown> = {
           id: crypto.randomUUID(), created_at: now(), is_sample: false, do_not_contact: false,
           ...(table === "companies" ? { stage: "researched", owner_id: "m-advik", stage_changed_at: now(), last_contacted_at: null } : {}),
-          ...(table === "tasks" ? { status: "todo", priority: "medium", source: "manual", co_assignee_ids: [] } : {}),
+          ...(table === "tasks" ? { status: "todo", priority: "medium", source: "manual", co_assignee_ids: [], hidden_until: null, hidden_by: null, archived_at: null, archived_by: null } : {}),
           ...(table === "interactions" ? { team_member_id: "m-advik", occurred_at: now(), source: "manual" } : {}),
           ...r,
         };

@@ -109,7 +109,7 @@ export function buildDemoStore(): DemoStore {
       id: `k-${i}`, title: t.title, description: t.description, assignee_id: member(t.assignee), co_assignee_ids: [],
       due_date: due(t.dueInDays), status: t.status, priority: t.priority,
       company_id: t.company ? companyId.get(t.company) ?? null : null, contact_id: null,
-      source: "manual", auto_key: null, completed_at: t.status === "done" ? ago(3) : null,
+      source: "manual", auto_key: null, completed_at: t.status === "done" ? ago(3) : null, hidden_until: null, hidden_by: null, archived_at: null, archived_by: null,
       is_sample: true, created_by: member(t.assignee), created_at: ago(6),
     });
   });
@@ -120,7 +120,7 @@ export function buildDemoStore(): DemoStore {
       description: `Touch ${Number(touches) + 1} of 3 for ${co}. No reply in 3 days.`,
       assignee_id: member(who as Who), co_assignee_ids: [], due_date: due(0), status: "todo", priority: "medium",
       company_id: companyId.get(co as string) ?? null, contact_id: null, source: "auto",
-      auto_key: `followup:${co}:${touches}`, completed_at: null, is_sample: true, created_by: null, created_at: ago(1),
+      auto_key: `followup:${co}:${touches}`, completed_at: null, hidden_until: null, hidden_by: null, archived_at: null, archived_by: null, is_sample: true, created_by: null, created_at: ago(1),
     });
   });
 

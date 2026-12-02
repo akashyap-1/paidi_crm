@@ -15,6 +15,12 @@ export function isAssignedTo(t: Tables["tasks"], memberId: string | null | undef
   return !!memberId && taskAssignees(t).includes(memberId);
 }
 
+export const isArchived = (t: Tables["tasks"]): boolean => !!t.archived_at;
+
+/** Hidden right now: has a hide-until moment that hasn't passed yet. */
+export const isHidden = (t: Tables["tasks"], now = Date.now()): boolean =>
+  !!t.hidden_until && new Date(t.hidden_until).getTime() > now;
+
 export function useTable<T extends TableName>(table: T) {
   const q = useQuery({ queryKey: [table], queryFn: () => db.list(table) });
   return { rows: (q.data ?? []) as Tables[T][], loading: q.isLoading, error: q.error as Error | null };
