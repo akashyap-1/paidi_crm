@@ -96,7 +96,7 @@ export function Shell() {
             <button className="btn btn-primary btn-sm" onClick={addProspect}><Plus size={15} aria-hidden="true" /> Prospect</button>
           </header>
 
-          <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 pb-28 pt-5 lg:px-7 lg:pb-10 lg:pt-6">
+          <main className="mx-auto w-full min-w-0 max-w-[1480px] flex-1 px-4 pb-28 pt-5 lg:px-7 lg:pb-10 lg:pt-6">
             <Outlet />
           </main>
 

@@ -192,9 +192,9 @@ export function Tasks() {
           </EmptyState>
         )
       ) : (
-        <div className="grid gap-5">
+        <div className="grid min-w-0 grid-cols-1 gap-5">
           {groups.map((group) => (
-            <section key={group.name}>
+            <section key={group.name} className="min-w-0">
               <h2 className={cx("mb-2 flex items-baseline gap-2 text-[13.5px] font-bold", group.name === "Overdue" ? "text-magenta-dark" : "text-navy")}>
                 {group.name} <span className="font-semibold text-mute">{group.tasks.length}</span>
               </h2>
@@ -231,7 +231,7 @@ export function Tasks() {
                           {(company || t.description) && (
                             <p className="mt-0.5 flex min-w-0 gap-2 text-[12.5px] text-mute">
                               {company && <Link to={`/company/${company.id}`} className="link shrink-0 max-w-[50%] truncate">{company.name}</Link>}
-                              {t.description && <span className="truncate">{t.description}</span>}
+                              {t.description && <span className="min-w-0 truncate" title={t.description}>{t.description}</span>}
                             </p>
                           )}
                           {record && (
