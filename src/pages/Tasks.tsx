@@ -285,10 +285,6 @@ export function Tasks() {
                                 <EyeOff size={15} aria-hidden="true" />
                               </button>
                             )}
-                            <button className="btn btn-ghost btn-icon h-10 w-10 text-mute hover:text-navy sm:h-[30px] sm:w-[30px]" disabled={busy}
-                              onClick={() => archive(t)} aria-label={`Archive ${t.title}`} title="Archive">
-                              <Archive size={15} aria-hidden="true" />
-                            </button>
                           </>
                         )}
                         {isAdmin && (confirmId === t.id ? (
@@ -299,11 +295,17 @@ export function Tasks() {
                             <button className="btn btn-sm btn-ghost h-10 sm:h-[30px]" onClick={() => setConfirmId(null)}>Keep</button>
                           </span>
                         ) : (
-                          <button className="btn btn-ghost btn-icon ml-auto h-10 w-10 text-mute hover:text-navy sm:ml-0 sm:h-[30px] sm:w-[30px]"
-                            onClick={() => setConfirmId(t.id)} aria-label={`Delete ${t.title}`} title="Delete task">
+                          <button className="btn btn-ghost btn-icon btn-danger ml-auto h-10 w-10 hover:bg-magenta-tint sm:ml-0 sm:h-[30px] sm:w-[30px]"
+                            onClick={() => { setHideMenuId(null); setConfirmId(t.id); }} aria-label={`Delete ${t.title}`} title="Delete task">
                             <Trash2 size={15} aria-hidden="true" />
                           </button>
                         ))}
+                        {!archivedView && confirmId !== t.id && (
+                          <button className={cx("btn btn-ghost btn-icon h-10 w-10 text-mute hover:text-navy sm:h-[30px] sm:w-[30px]", !isAdmin && "ml-auto sm:ml-0")}
+                            disabled={busy} onClick={() => archive(t)} aria-label={`Archive ${t.title}`} title="Archive">
+                            <Archive size={15} aria-hidden="true" />
+                          </button>
+                        )}
                       </div>
                     </li>
                   );
